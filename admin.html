@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project editor | 1DMD</title>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body class="editor-page">
+<main class="wrap section editor-page">
+<div class="editor-toolbar">
+  <a class="button outline" href="/">View website</a>
+  <form method="post" action="/logout"><button class="button outline" type="submit">Sign out</button></form>
+</div>
+<h1 class="editor-heading">Project editor</h1>
+<form id="project-form" class="editor">
+  <input type="hidden" name="id">
+  <label>Project title <input name="title" required maxlength="100"></label>
+  <label>Project photo <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    <label>TikTok video link <input name="video" type="url" placeholder="https://www.tiktok.com/@…/video/…"></label>
+  <p>Add a JPG, PNG, or WebP up to 4 MB, a TikTok video link, or both.</p>
+  <div class="actions"><button class="button primary" type="submit">Save project</button><button class="button outline" type="reset">Clear form</button></div>
+  <p id="status" role="status"></p>
+</form>
+<h2>Published projects</h2>
+<ul id="project-list" class="editor-list"></ul>
+</main>
+<script>
+const form = document.querySelector('#project-form');
+const list = document.querySelector('#project-list');
+const status = document.querySelector('#status');
+const fields = form.elements;
+const endpoint = '/api/admin/projects';
+
+async function api(method = 'GET', body) {
+  const response = await fetch(endpoint, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
+async function refresh() {
+  const projects = await api();
+  list.replaceChildren();
+  if (!projects.length) {
+    const empty = document.createElement('li');
+    empty.textContent = 'No projects yet.';
+    list.append(empty);
+  }
+  for (const project of projects) {
+    const row = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = project.title;
+    const edit = document.createElement('button');
+    edit.textContent = 'Edit';
+    edit.className = 'button outline';
+    edit.onclick = () => {
+      form.reset();
+      fields.id.value = project.id;
+      fields.title.value = project.title;
+      fields.video.value = project.videoUrl || '';
+      fields.title.focus();
+    };
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete';
+    remove.className = 'button outline';
+    remove.onclick = async () => {
+      if (!confirm(`Delete “${project.title}”?`)) return;
+      try {
+        await api('DELETE', { id: project.id });
+        if (fields.id.value === project.id) form.reset();
+        await refresh();
+        status.textContent = 'Project deleted.';
+      } catch (error) { status.textContent = error.message; }
+    };
+    row.append(title, edit, remove);
+    list.append(row);
+  }
+}
+
+form.addEventListener('reset', () => {
+  status.textContent = '';
+  fields.id.value = '';
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = form.querySelector('[type="submit"]');
+  const file = fields.photo.files[0];
+  submit.disabled = true;
+  status.textContent = 'Saving…';
+  try {
+    if (file && file.size > 4 * 1024 * 1024) throw new Error('Photo must be under 4 MB.');
+    const photo = file && await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Unable to read that photo.'));
+      reader.readAsDataURL(file);
+    });
+    await api('POST', {
+      id: fields.id.value, title: fields.title.value, videoUrl: fields.video.value, photo
+    });
+    form.reset();
+    await refresh();
+    status.textContent = 'Project saved.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+refresh().catch(error => { status.textContent = error.message; });
+</script>
+</body>
+</html>

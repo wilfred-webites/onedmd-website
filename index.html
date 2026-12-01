@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Residential home improvement and commercial facilities maintenance across the DMV. Call, text, or email 1DMD General Contracting Inc. for an estimate.">
+  <title>1DMD General Contracting Inc. | Serving the DMV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <strong><span>1</span>DMD</strong>
+        <small>General Contracting Inc.</small>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button outline client-login" href="/login">
+        Owner Login
+      </a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Serving the DMV area</p>
+          <h1>Home improvement.<br><span>Commercial maintenance.</span></h1>
+          <p>From kitchen and bathroom remodels to building repairs and preventive maintenance, 1DMD helps keep your property in shape.</p>
+
+          <div class="actions">
+            <a class="button primary" href="tel:+12405812154">Call for an estimate</a>
+            <a class="button outline" href="sms:+12405812154">Text us</a>
+          </div>
+        </div>
+
+        <img class="hero-logo" src="media/logo.png.jpg"
+             alt="1DMD General Contracting Inc. lion logo"
+             width="1280" height="853">
+      </div>
+    </section>
+
+    <section class="wrap section" id="services">
+      <h2>Our services</h2>
+
+      <div class="service-grid">
+        <article class="card service-card">
+          <h3>Residential Home Improvement</h3>
+          <p>Updates, remodels, and repairs for your home.</p>
+          <ul>
+            <li>Complete kitchen, bathroom, and shower remodeling</li>
+            <li>Interior framing and remodeling</li>
+            <li>Drywall installation, repairs, and finishing</li>
+            <li>Interior and exterior painting</li>
+            <li>Vinyl flooring and tile installation</li>
+            <li>Basement and attic improvements</li>
+            <li>Door, trim, and baseboard installation</li>
+            <li>Plumbing maintenance and repairs</li>
+            <li>Lighting and fixture maintenance</li>
+            <li>General home repairs and renovations</li>
+          </ul>
+        </article>
+
+        <article class="card service-card">
+          <h3>Commercial Facilities Maintenance</h3>
+          <p>Ongoing upkeep and repairs for commercial properties.</p>
+          <ul>
+            <li>Preventive and corrective maintenance</li>
+            <li>General building repairs and improvements</li>
+            <li>Plumbing maintenance and repairs</li>
+            <li>Interior and exterior painting</li>
+            <li>Drywall installation, repairs, and finishing</li>
+            <li>Flooring and tile installation</li>
+            <li>Commercial kitchen maintenance and improvements</li>
+            <li>Basic HVAC maintenance and troubleshooting</li>
+            <li>Lighting and fixture maintenance</li>
+            <li>Door and hardware repairs</li>
+            <li>General property and facility maintenance</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-section" id="projects">
+      <div class="wrap section">
+        <div class="section-heading">
+          <h2>See our work</h2>
+          <a class="button outline" href="https://www.tiktok.com/@1dmdgeneralcontracting">
+            More projects on TikTok
+          </a>
+        </div>
+
+        <div class="project-gallery" id="project-gallery">
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 1">
+              <source src="media/project-1.mp4" type="video/mp4">
+              <source src="media/project-1.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 2">
+              <source src="media/project-2.mp4" type="video/mp4">
+              <source src="media/project-2.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 3">
+              <source src="media/project-3.mp4" type="video/mp4">
+              <source src="media/project-3.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contact">
+      <div>
+        <p class="eyebrow">Washington, DC · Maryland · Virginia</p>
+        <h2>Tell us about your project</h2>
+        <p>Contact Angel Garcia for an estimate.</p>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href="tel:+12405812154">Call 240-581-2154</a>
+        <a class="button outline" href="sms:+12405812154">Send a text</a>
+        <a class="button outline" href="mailto:Onedmdgeneral@outlook.com">Send an email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer">1DMD General Contracting Inc.</div></footer>
+
+  <script>
+    async function showSavedProjects() {
+      if (location.protocol === 'file:') return;
+
+      const response = await fetch('/api/projects');
+      if (!response.ok) return;
+
+      const projects = await response.json();
+      const gallery = document.querySelector('#project-gallery');
+
+      for (const project of projects) {
+        const card = document.createElement('article');
+        card.className = 'card project-card';
+
+        if (project.imageUrl) {
+          const image = document.createElement('img');
+          image.src = project.imageUrl;
+          image.alt = project.title;
+          image.loading = 'lazy';
+          card.append(image);
+        }
+
+        const title = document.createElement('h3');
+        title.textContent = project.title;
+        card.append(title);
+
+        if (project.videoUrl) {
+          const link = document.createElement('a');
+          link.className = 'button outline';
+          link.href = project.videoUrl;
+          link.textContent = 'Watch on TikTok';
+          card.append(link);
+        }
+
+        gallery.append(card);
+      }
+    }
+
+    showSavedProjects().catch(error => console.error('Could not load saved projects:', error));
+  </script>
+</body>
+</html>
