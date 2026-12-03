@@ -399,3 +399,110 @@ footer { background: #101c30; }
 .honeypot { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
 #estimate-status { margin: 0; color: var(--gold); }
 
+/* Premium motion */
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .28s ease, background .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, #ffffff24 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.primary:hover { transform: translateY(-2px); box-shadow: 0 .7rem 1.6rem #bb142655; }
+.outline:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 .7rem 1.6rem #0005; }
+.header-inner nav a {
+  position: relative;
+  transition: color .25s ease;
+}
+.header-inner nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: .35rem;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width .35s ease;
+}
+.header-inner nav a:hover { color: var(--gold); }
+.site-header {
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.site-header.is-scrolled {
+  background: #070c15f2;
+  box-shadow: 0 .6rem 1.8rem #0007;
+}
+.hero-logo {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease;
+}
+.card {
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.area-card, .about-card, .hours-card, .reviews-card, .estimate-form, .service-card {
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.footer-links a { transition: color .25s ease, opacity .25s ease; }
+.footer-links a:hover { color: var(--white); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover::after { animation: sheen .7s ease; }
+  .hero-copy .eyebrow { animation: rise .7s cubic-bezier(.2,.65,.3,1) both; }
+  .hero-copy h1 { animation: rise .8s .08s cubic-bezier(.2,.65,.3,1) both; }
+  .hero-copy > p:not(.eyebrow) { animation: rise .8s .16s cubic-bezier(.2,.65,.3,1) both; }
+  .hero-copy .actions { animation: rise .8s .24s cubic-bezier(.2,.65,.3,1) both; }
+  .hero-logo {
+    animation: rise .9s .12s cubic-bezier(.2,.65,.3,1) both, logo-breathe 8s 1.1s ease-in-out infinite;
+  }
+  .hero-logo:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 1.8rem 3.4rem #000a, 0 0 2.4rem #f0c67922;
+  }
+  .service-card:hover, .area-card:hover, .about-card:hover, .hours-card:hover,
+  .reviews-card:hover, .project-card:hover, .project-card:focus-within {
+    transform: translateY(-6px);
+    border-color: #f0c67999;
+    box-shadow: 0 1.1rem 2rem #0006;
+  }
+  .project-card video, .project-card img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .project-card:hover video, .project-card:hover img { transform: scale(1.03); }
+  .header-inner nav a:hover::after, .header-inner nav a:focus-visible::after { width: 100%; }
+  .call-dock { transition: transform .25s ease, box-shadow .25s ease; }
+  .call-dock:hover { transform: translateY(-2px); box-shadow: 0 .9rem 1.8rem #bb142688; }
+  @supports (animation-timeline: view()) {
+    .about-card, .hours-card, .area-card, .reviews-card, .estimate-form {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    #about h2::after, #services h2::after, #projects h2::after, #area h2::after, #reviews h2::after, #contact h2::after {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 40%;
+    }
+  }
+}
+@keyframes sheen {
+  to { transform: translateX(120%); }
+}
+@keyframes logo-breathe {
+  0%, 100% { box-shadow: 0 1.25rem 3rem #0007, 0 0 0 1px #f0c67940; }
+  50% { box-shadow: 0 1.5rem 3.4rem #0008, 0 0 2.2rem #f0c67928; }
+}
+@keyframes rule-draw {
+  from { width: 0; opacity: .2; }
+  to { width: 3.5rem; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button::after, .header-inner nav a::after { content: none; }
+  .hero-logo, .button, .card, .service-card, .area-card, .about-card, .hours-card,
+  .reviews-card, .project-card, .project-card video, .project-card img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
