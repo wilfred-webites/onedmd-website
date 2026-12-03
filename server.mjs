@@ -265,8 +265,14 @@ function validatePhoto(value) {
   return { type, data };
 }
 
-app.get('/', (_request, response) => response.sendFile(join(root, 'index.html')));
-app.get('/style.css', (_request, response) => response.sendFile(join(root, 'style.css')));
+app.get('/', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.sendFile(join(root, 'index.html'));
+});
+app.get('/style.css', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.sendFile(join(root, 'style.css'));
+});
 app.use('/media', express.static(join(root, 'media')));
 app.get('/admin', requireAdmin, (_request, response) => {
   response.sendFile(join(root, 'admin.html'));

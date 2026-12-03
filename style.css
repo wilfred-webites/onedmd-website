@@ -506,3 +506,101 @@ footer { background: #101c30; }
   }
 }
 
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+.brand strong { font-size: clamp(1.7rem, 5.5vw, 2.85rem); }
+.header-inner { position: relative; }
+.header-inner .menu { justify-self: end; }
+.footer-links a { overflow-wrap: anywhere; }
+.call-dock {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+@media (max-width: 900px) {
+  .wrap { width: min(1160px, calc(100% - 1.5rem)); }
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem;
+  }
+  .header-inner .menu:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; }
+  .header-inner nav {
+    display: none;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  .header-inner .menu[aria-expanded="true"] + nav {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: .5rem 0 1rem;
+    background: #0d1625;
+    border-bottom: 1px solid #bc9c64;
+    box-shadow: 0 .8rem 1.6rem #0008;
+  }
+  .header-inner nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+  .header-inner nav a::after { display: none; }
+  .about-layout,
+  .contact,
+  .area-grid,
+  .service-grid,
+  .login-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .contact .actions { display: grid; }
+  .hours-card li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .15rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-inner { justify-items: stretch; gap: 1.25rem; padding-block: 2rem 2.5rem; }
+  .hero-logo { grid-row: auto; max-width: min(14.5rem, 72vw); margin-inline: auto; }
+  .hero h1 { font-size: clamp(1.55rem, 8.2vw, 2.2rem); line-height: 1.08; letter-spacing: -.04em; }
+  .hero-copy > p:not(.eyebrow) { font-size: 1rem; margin-block: 1rem; }
+  .eyebrow { font-size: .75rem; letter-spacing: .12em; }
+  h2 { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+  .section { padding-block: 2.4rem; }
+  .hours-card li { flex-wrap: wrap; gap: .2rem 1rem; }
+  .call-dock { display: flex; }
+  body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  input, select, textarea { font-size: 16px; }
+}
+
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 1.15rem); }
+  .brand small { font-size: .58rem; letter-spacing: .06em; max-width: 11rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .actions .button { width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .about-layout,
+  .contact,
+  .area-grid,
+  .service-grid,
+  .login-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact .actions {
+    display: grid;
+  }
+  .hours-card li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .15rem;
+  }
+  h2 { overflow-wrap: break-word; }
+}
+
