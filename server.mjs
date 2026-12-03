@@ -39,6 +39,9 @@ const host = process.env.HOST || (hosted ? '0.0.0.0' : '127.0.0.1');
 const dataFolder = process.env.DATA_DIR || join(root, 'data');
 const dataFile = join(dataFolder, 'projects.json');
 const tempFile = join(dataFolder, 'projects.tmp');
+const estimatesFile = join(dataFolder, 'estimates.json');
+const estimatesTemp = join(dataFolder, 'estimates.tmp');
+const inbox = process.env.ESTIMATE_EMAIL || 'Onedmdgeneral@outlook.com';
 const username = process.env.ADMIN_USER || 'luis';
 const password = process.env.ADMIN_PASSWORD || '';
 
@@ -174,6 +177,41 @@ function writeProjects(projects) {
   renameSync(tempFile, dataFile);
 }
 
+function readEstimates() {
+  try {
+    return JSON.parse(readFileSync(estimatesFile, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+function writeEstimates(estimates) {
+  mkdirSync(dataFolder, { recursive: true });
+  writeFileSync(estimatesTemp, JSON.stringify(estimates), { mode: 0o600 });
+  renameSync(estimatesTemp, estimatesFile);
+}
+
+function cleanText(value, max) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+const estimateHits = new Map();
+
+function tooManyEstimates(request) {
+  const ip = request.ip || request.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const recent = (estimateHits.get(ip) || []).filter(time => now - time < 60 * 60 * 1000);
+  if (recent.length >= 8) {
+    estimateHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  estimateHits.set(ip, recent);
+  return false;
+}
+
 function displayProject(project) {
   return {
     id: project.id,
@@ -293,6 +331,58 @@ app.post('/api/admin/projects', requireAdmin, requireSameOrigin, json, (request,
 
   writeProjects(projects);
   response.json({ ok: true });
+});
+
+app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), (request, response) => {
+  if (tooManyEstimates(request)) {
+    return response.status(429).json({ error: 'Please wait before sending another request.' });
+  }
+
+  const body = request.body || {};
+  if (cleanText(body.companyWebsite, 200)) {
+    return response.json({ ok: true });
+  }
+
+  const name = cleanText(body.name, 80);
+  const phone = cleanText(body.phone, 30);
+  const city = cleanText(body.city, 80);
+  const jobType = cleanText(body.jobType, 80);
+  const details = cleanText(body.details, 1000);
+
+  if (!name || !phone) {
+    return response.status(400).json({ error: 'Enter your name and phone number.' });
+  }
+
+  const estimates = readEstimates();
+  estimates.unshift({
+    id: randomUUID(),
+    createdAt: new Date().toISOString(),
+    name,
+    phone,
+    city,
+    jobType,
+    details
+  });
+  writeEstimates(estimates.slice(0, 100));
+
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `New estimate request from ${name}`,
+      name,
+      phone,
+      city,
+      jobType,
+      details
+    })
+  }).catch(error => console.error('Could not email the estimate request:', error));
+
+  response.json({ ok: true });
+});
+
+app.get('/api/admin/estimates', requireAdmin, (_request, response) => {
+  response.json(readEstimates());
 });
 
 app.delete('/api/admin/projects', requireAdmin, requireSameOrigin, json, (request, response) => {

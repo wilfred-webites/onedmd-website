@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project editor | 1DMD</title>
+<link rel="icon" href="/media/logo.png.jpg" type="image/jpeg">
 <link rel="stylesheet" href="/style.css">
 
 </head>
@@ -25,6 +26,8 @@
 </form>
 <h2>Published projects</h2>
 <ul id="project-list" class="editor-list"></ul>
+<h2>Estimate requests</h2>
+<ul id="estimate-list" class="editor-list"></ul>
 </main>
 <script>
 const form = document.querySelector('#project-form');
@@ -112,6 +115,36 @@ form.addEventListener('submit', async event => {
 });
 
 refresh().catch(error => { status.textContent = error.message; });
+
+const estimateList = document.querySelector('#estimate-list');
+fetch('/api/admin/estimates').then(async response => {
+  const estimates = await response.json();
+  if (!response.ok) throw new Error(estimates.error);
+  estimateList.replaceChildren();
+  if (!estimates.length) {
+    const empty = document.createElement('li');
+    empty.textContent = 'No estimate requests yet.';
+    estimateList.append(empty);
+    return;
+  }
+  for (const item of estimates) {
+    const row = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = item.name;
+    const phone = document.createElement('a');
+    phone.href = `tel:${item.phone}`;
+    phone.textContent = item.phone;
+    const meta = document.createElement('span');
+    meta.textContent = [item.city, item.jobType, item.createdAt && new Date(item.createdAt).toLocaleString()].filter(Boolean).join(' · ');
+    row.append(name, phone, meta);
+    if (item.details) {
+      const note = document.createElement('p');
+      note.textContent = item.details;
+      row.append(note);
+    }
+    estimateList.append(row);
+  }
+}).catch(error => { estimateList.textContent = error.message; });
 </script>
 </body>
 </html>

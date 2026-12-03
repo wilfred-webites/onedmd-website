@@ -157,13 +157,12 @@ dialog p { margin: .6rem 0 0; }
 }
 .header-inner {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
   min-height: 5rem;
 }
-.header-inner nav { justify-self: center; }
-.client-login { justify-self: end; white-space: nowrap; }
+.header-inner nav { justify-self: end; }
 .hero {
   background:
     linear-gradient(135deg, transparent 78%, #b51d303b 78%, transparent 93%),
@@ -218,9 +217,8 @@ button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px so
 .editor-list li:hover { background: var(--panel); }
 
 @media (max-width: 760px) {
-  .header-inner { grid-template-columns: minmax(0, 1fr) auto; padding-block: .7rem; }
-  .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .client-login { grid-column: 2; grid-row: 1; }
+  .header-inner { grid-template-columns: minmax(0, 1fr); padding-block: .7rem; }
+  .header-inner nav { grid-column: 1; justify-self: stretch; }
   .hero-inner { grid-template-columns: 1fr; }
   .hero-logo { grid-row: 1; max-width: 26rem; }
 }
@@ -244,8 +242,8 @@ button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px so
 }
 
 /* Background accents and small-screen layouts */
-#services, #projects, #contact, .editor-page { position: relative; isolation: isolate; }
-#services::before, #projects::before, #contact::before, .editor-page::before {
+#about, #services, #projects, #area, #reviews, #contact, .editor-page { position: relative; isolation: isolate; }
+#about::before, #services::before, #projects::before, #area::before, #reviews::before, #contact::before, .editor-page::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -254,6 +252,9 @@ button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px so
 }
 #services::before { background: radial-gradient(ellipse at top right, #24518c62, transparent 65%); }
 #projects::before { background: radial-gradient(ellipse at 8% 40%, #275da16b, transparent 60%); }
+#about::before { background: radial-gradient(ellipse at 10% 0%, #24518c55, transparent 58%); }
+#area::before { background: radial-gradient(ellipse at 90% 20%, #24518c55, transparent 62%); }
+#reviews::before { background: radial-gradient(ellipse at 12% 80%, #59233f44, transparent 60%); }
 #contact::before { background: radial-gradient(ellipse at bottom right, #59233f55, transparent 65%); }
 .editor-page::before {
   height: min(38rem, 80vh);
@@ -268,7 +269,7 @@ button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px so
   opacity: 0;
   background: linear-gradient(118deg, transparent 40%, #b51d304d 47%, #f0c67938 51%, transparent 60%);
 }
-#services h2::after, #projects h2::after, #contact h2::after, .editor-heading::after {
+#about h2::after, #services h2::after, #projects h2::after, #area h2::after, #reviews h2::after, #contact h2::after, .editor-heading::after {
   content: "";
   display: block;
   height: 3px;
@@ -283,7 +284,7 @@ footer { background: #101c30; }
   .hero::after { animation: brand-sweep 3.2s ease-out both; }
   .editor-page::before, .login-card { animation: rise .65s ease both; }
   @supports (animation-timeline: view()) {
-    #services::before, #projects::before, #contact::before {
+    #about::before, #services::before, #projects::before, #area::before, #reviews::before, #contact::before {
       animation: section-glow linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;
@@ -301,14 +302,100 @@ footer { background: #101c30; }
 }
 @media (max-width: 760px) {
   .header-inner nav { display: flex; justify-self: stretch; justify-content: space-between; }
-  .header-inner nav a { display: flex; align-items: center; min-height: 44px; }
-  .client-login { font-size: .875rem; padding-inline: .7rem; }
+  .header-inner nav a { display: flex; align-items: center; min-height: 44px; font-size: .75rem; }
   .hero h1 { font-size: clamp(2rem, 7vw, 3rem); }
   .service-grid { grid-template-columns: minmax(0, 1fr); }
+  body { padding-bottom: 4.75rem; }
+  .call-dock { display: flex; }
 }
 @media (max-width: 540px) {
   .project-gallery { grid-template-columns: minmax(0, 1fr); }
   .project-card video { max-height: min(70svh, 29rem); }
   .hero-copy .actions { display: grid; }
 }
+
+.area-lead, .reviews-card p { color: var(--muted); max-width: 40rem; }
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.area-card, .reviews-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.area-card h3 { margin-top: 0; font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
+.area-card p { color: var(--muted); margin-bottom: 0; }
+.reviews-card .actions { margin-top: 1.25rem; }
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1.6rem;
+}
+.footer strong { display: block; color: var(--white); }
+.footer p { margin: .35rem 0 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.footer-links a { color: var(--gold); }
+.call-dock {
+  display: none;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 6;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  border-radius: .45rem;
+  font-weight: 800;
+  box-shadow: 0 .75rem 1.75rem #0008;
+}
+@media (max-width: 760px) {
+  .area-grid, .about-layout, .contact { grid-template-columns: 1fr; }
+}
+
+.about-layout, .contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+.about-card, .hours-card, .estimate-form { padding: clamp(1.25rem, 3vw, 2rem); }
+.about-card p { color: var(--muted); }
+.hours-card h3 { margin-top: 0; }
+.hours-card ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.hours-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #34445d;
+  color: var(--muted);
+}
+.hours-card strong { color: var(--white); font-weight: 700; }
+.contact { min-height: 0; }
+.estimate-form { display: grid; gap: .85rem; }
+.estimate-form label { font-weight: 700; }
+.estimate-form input, .estimate-form select, .estimate-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .65rem .8rem;
+  min-height: 48px;
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid #52637c;
+  border-radius: .35rem;
+  font: inherit;
+}
+.estimate-form textarea { min-height: 7rem; resize: vertical; }
+.estimate-form button { color: inherit; font: inherit; cursor: pointer; }
+.honeypot { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+#estimate-status { margin: 0; color: var(--gold); }
 
