@@ -84,10 +84,12 @@
       this.bindSliders(target);
     },
 
-    renderBeforeAfterSliders(target, projects) {
+    renderBeforeAfterSliders(target, projects, options = {}) {
       if (!target) return;
       target.replaceChildren();
-      const pairs = (projects || []).filter(project => project.beforeAfter?.before && project.beforeAfter?.after);
+      let pairs = (projects || []).filter(project => project.beforeAfter?.before && project.beforeAfter?.after);
+      if (options.featuredOnly) pairs = pairs.filter(project => project.featured);
+      if (options.limit) pairs = pairs.slice(0, options.limit);
       if (!pairs.length) {
         target.hidden = true;
         return;

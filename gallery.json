@@ -1,29 +1,152 @@
 {
   "categories": [
-    "Kitchen Remodels",
-    "Bathroom Remodels",
     "Painting & Finishes",
-    "Flooring",
-    "Lighting",
+    "Bathroom Remodels",
     "Security Cameras",
-    "Commercial Maintenance",
+    "Lighting",
+    "Pressure Washing",
+    "Roofing",
+    "Exterior Projects",
+    "Plumbing",
     "General Repairs"
   ],
   "projects": [
     {
-      "id": "closet-finish-01",
-      "title": "Closet finish upgrade",
+      "id": "interior-finish-01",
+      "title": "Interior finish refresh",
       "category": "Painting & Finishes",
       "location": "DMV",
       "featured": true,
       "images": [
-        "/media/work/after.jpg",
-        "/media/work/before.jpg"
+        "/media/work/interior-after.jpg",
+        "/media/work/interior-before.jpg"
       ],
       "beforeAfter": {
-        "before": "/media/work/before.jpg",
-        "after": "/media/work/after.jpg"
+        "before": "/media/work/interior-before.jpg",
+        "after": "/media/work/interior-after.jpg"
       }
+    },
+    {
+      "id": "security-camera-01",
+      "title": "Security camera & floodlight install",
+      "category": "Security Cameras",
+      "location": "DMV",
+      "featured": true,
+      "images": [
+        "/media/work/sec-cam-after.jpg",
+        "/media/work/sec-cam-before.jpg",
+        "/media/work/outdoor-floodlight.jpg"
+      ],
+      "beforeAfter": {
+        "before": "/media/work/sec-cam-before.jpg",
+        "after": "/media/work/sec-cam-after.jpg"
+      }
+    },
+    {
+      "id": "outdoor-lighting-01",
+      "title": "Commercial outdoor floodlights",
+      "category": "Lighting",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/outdoor-floodlight.jpg"
+      ]
+    },
+    {
+      "id": "pressure-wash-sidewalk-01",
+      "title": "Sidewalk pressure washing",
+      "category": "Pressure Washing",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/sidewalk-contrast.jpg",
+        "/media/work/sidewalk-path.jpg",
+        "/media/work/sidewalk-curve.jpg",
+        "/media/work/sidewalk-finished.jpg"
+      ]
+    },
+    {
+      "id": "deck-wash-01",
+      "title": "Deck cleaning",
+      "category": "Pressure Washing",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/deck-wash.jpg"
+      ]
+    },
+    {
+      "id": "flat-roof-01",
+      "title": "Flat roof restoration",
+      "category": "Roofing",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/roof-finished.jpg",
+        "/media/work/roof-finished-2.jpg",
+        "/media/work/roof-before.jpg",
+        "/media/work/roof-repair.jpg"
+      ],
+      "beforeAfter": {
+        "before": "/media/work/roof-before.jpg",
+        "after": "/media/work/roof-finished.jpg"
+      }
+    },
+    {
+      "id": "bathroom-tile-01",
+      "title": "Bathroom shower remodel",
+      "category": "Bathroom Remodels",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/bath-tile.jpg",
+        "/media/work/bath-progress.jpg",
+        "/media/work/bath-shower-base.jpg",
+        "/media/work/bath-ceiling.jpg"
+      ]
+    },
+    {
+      "id": "exterior-build-01",
+      "title": "Outdoor structure build",
+      "category": "Exterior Projects",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/shed-platform.jpg",
+        "/media/work/shed-framing.jpg",
+        "/media/work/shed-footings.jpg"
+      ]
+    },
+    {
+      "id": "picnic-paint-01",
+      "title": "Picnic table refinish",
+      "category": "Painting & Finishes",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/picnic-table.jpg",
+        "/media/work/crew-on-site.jpg"
+      ]
+    },
+    {
+      "id": "wall-repair-01",
+      "title": "Drywall repair & finish",
+      "category": "General Repairs",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/wall-repair.jpg"
+      ]
+    },
+    {
+      "id": "sink-upgrade-01",
+      "title": "Kitchen sink strainer upgrade",
+      "category": "Plumbing",
+      "location": "DMV",
+      "featured": false,
+      "images": [
+        "/media/work/sink-upgrade.jpg"
+      ]
     }
   ]
 }

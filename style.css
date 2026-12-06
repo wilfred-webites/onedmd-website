@@ -733,8 +733,12 @@ img, video, iframe { max-width: 100%; }
 }
 .ba-showcase {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
+}
+.home-ba {
+  grid-template-columns: 1fr;
 }
 .ba-card {
   overflow: hidden;
@@ -850,14 +854,17 @@ img, video, iframe { max-width: 100%; }
 }
 .home-work {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
-  gap: clamp(1.25rem, 4vw, 3rem);
-  align-items: center;
+  gap: 1.5rem;
+}
+.home-work-copy {
+  max-width: 40rem;
 }
 .home-work-copy p:not(.eyebrow) {
   color: var(--muted);
-  max-width: 32rem;
   margin: 1rem 0 1.35rem;
+}
+.home-ba {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 .home-ba .ba-card {
   margin: 0;
@@ -865,14 +872,13 @@ img, video, iframe { max-width: 100%; }
 }
 .home-ba .ba-slider {
   margin: .85rem 1rem 1.1rem;
-  max-height: min(62vh, 34rem);
+  max-height: min(58vh, 30rem);
 }
 .home-ba .ba-card-copy { padding-top: 1.25rem; }
 @media (min-width: 760px) {
   .ba-slider { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 760px) {
-  .home-work { grid-template-columns: 1fr; }
   .home-work .actions { display: grid; }
 }
 .lightbox {

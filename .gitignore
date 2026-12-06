@@ -1,3 +1,6 @@
 .env
 node_modules/
 data/
+*_n.jpg
+Before Pic.jpg
+After pic.jpg

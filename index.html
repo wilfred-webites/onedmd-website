@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://1dmdgeneralcontracting.com/">
   <meta name="twitter:card" content="summary_large_image">
   <title>1DMD General Contracting Inc. | Maryland, Washington DC, Virginia</title>
-  <link rel="stylesheet" href="style.css?v=pages4">
+  <link rel="stylesheet" href="style.css?v=pages5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -189,7 +189,7 @@
         <div class="home-work-copy">
           <p class="eyebrow">Real results</p>
           <h2>Before &amp; after</h2>
-          <p>Drag the slider to see the difference. More photos and job videos are on the Our Work page.</p>
+          <p>Drag the sliders to see real results. The full photo gallery and job videos are on the Our Work page.</p>
           <div class="actions">
             <a class="button primary" href="/our-work">View Our Work</a>
             <a class="button outline" href="#contact">Request an estimate</a>
@@ -301,7 +301,11 @@
     (async () => {
       try {
         const data = await window.OneDmdGallery.load();
-        window.OneDmdGallery.renderBeforeAfterSliders(document.querySelector('#home-ba'), data.projects || []);
+        window.OneDmdGallery.renderBeforeAfterSliders(
+          document.querySelector('#home-ba'),
+          data.projects || [],
+          { featuredOnly: true, limit: 2 }
+        );
       } catch (error) {
         console.error('Could not load before-and-after projects:', error);
       }
