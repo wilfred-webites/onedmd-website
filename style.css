@@ -878,8 +878,12 @@ img, video, iframe { max-width: 100%; }
 @media (min-width: 760px) {
   .ba-slider { aspect-ratio: 4 / 3; }
 }
+.home-work-more {
+  justify-content: center;
+  margin-top: .35rem;
+}
 @media (max-width: 760px) {
-  .home-work .actions { display: grid; }
+  .home-work-more { display: grid; }
 }
 .lightbox {
   width: min(960px, calc(100% - 1.25rem));
