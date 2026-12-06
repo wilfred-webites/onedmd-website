@@ -42,7 +42,7 @@ const tempFile = join(dataFolder, 'projects.tmp');
 const estimatesFile = join(dataFolder, 'estimates.json');
 const estimatesTemp = join(dataFolder, 'estimates.tmp');
 const inbox = process.env.ESTIMATE_EMAIL || 'Onedmdgeneral@outlook.com';
-const username = process.env.ADMIN_USER || 'luis';
+const username = process.env.ADMIN_USER || 'Luis';
 const password = process.env.ADMIN_PASSWORD || '';
 
 function configuredOrigins() {
@@ -365,7 +365,7 @@ app.post('/api/admin/projects', requireAdmin, requireSameOrigin, json, (request,
   response.json({ ok: true });
 });
 
-app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), (request, response) => {
+app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), async (request, response) => {
   if (tooManyEstimates(request)) {
     return response.status(429).json({ error: 'Please wait before sending another request.' });
   }
@@ -397,20 +397,39 @@ app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), (
   });
   writeEstimates(estimates.slice(0, 100));
 
-  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      _subject: `New estimate request from ${name}`,
-      name,
-      phone,
-      city,
-      jobType,
-      details
-    })
-  }).catch(error => console.error('Could not email the estimate request:', error));
+  let emailed = false;
+  try {
+    const emailResponse = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `New 1DMD estimate request from ${name}`,
+        _template: 'table',
+        _captcha: 'false',
+        name,
+        phone,
+        city: city || 'Not provided',
+        jobType: jobType || 'Not provided',
+        details: details || 'No details provided',
+        source: 'https://1dmdgeneralcontracting.com/#contact'
+      })
+    });
+    const emailResult = await emailResponse.json().catch(() => ({}));
+    emailed = emailResponse.ok && emailResult.success !== 'false';
+    if (!emailed) {
+      console.error('Estimate email was not accepted:', emailResponse.status, emailResult);
+    }
+  } catch (error) {
+    console.error('Could not email the estimate request:', error);
+  }
 
-  response.json({ ok: true });
+  response.json({
+    ok: true,
+    emailed,
+    message: emailed
+      ? 'Request sent. Luis will contact you soon.'
+      : 'Request saved. If email delivery is still activating, Luis can also see it after signing in.'
+  });
 });
 
 app.get('/api/admin/estimates', requireAdmin, (_request, response) => {

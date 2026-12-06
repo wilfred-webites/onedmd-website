@@ -342,7 +342,7 @@
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Could not send the request.');
         estimateForm.reset();
-        estimateStatus.textContent = 'Request sent. Luis will contact you soon.';
+        estimateStatus.textContent = result.message || 'Request sent. Luis will contact you soon.';
       } catch (error) {
         estimateStatus.textContent = error.message;
       } finally {
