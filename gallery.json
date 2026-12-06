@@ -1,10 +1,10 @@
 {
   "categories": [
-    "Painting & Finishes",
     "Bathroom Remodels",
+    "Pressure Washing",
+    "Painting & Finishes",
     "Security Cameras",
     "Lighting",
-    "Pressure Washing",
     "Roofing",
     "Exterior Projects",
     "Plumbing",
@@ -12,11 +12,49 @@
   ],
   "projects": [
     {
+      "id": "bathroom-tile-01",
+      "title": "Bathroom shower remodel",
+      "category": "Bathroom Remodels",
+      "location": "DMV",
+      "featured": true,
+      "images": [
+        "/media/work/bath-after.jpg",
+        "/media/work/bath-before.jpg",
+        "/media/work/bath-tile.jpg",
+        "/media/work/bath-progress.jpg",
+        "/media/work/bath-shower-base.jpg",
+        "/media/work/bath-ceiling.jpg"
+      ],
+      "beforeAfter": {
+        "before": "/media/work/bath-before.jpg",
+        "after": "/media/work/bath-after.jpg"
+      }
+    },
+    {
+      "id": "pressure-wash-sidewalk-01",
+      "title": "Sidewalk pressure washing",
+      "category": "Pressure Washing",
+      "location": "DMV",
+      "featured": true,
+      "images": [
+        "/media/work/pw-after.jpg",
+        "/media/work/pw-before.jpg",
+        "/media/work/sidewalk-contrast.jpg",
+        "/media/work/sidewalk-path.jpg",
+        "/media/work/sidewalk-curve.jpg",
+        "/media/work/sidewalk-finished.jpg"
+      ],
+      "beforeAfter": {
+        "before": "/media/work/pw-before.jpg",
+        "after": "/media/work/pw-after.jpg"
+      }
+    },
+    {
       "id": "interior-finish-01",
       "title": "Interior finish refresh",
       "category": "Painting & Finishes",
       "location": "DMV",
-      "featured": true,
+      "featured": false,
       "images": [
         "/media/work/interior-after.jpg",
         "/media/work/interior-before.jpg"
@@ -31,7 +69,7 @@
       "title": "Security camera & floodlight install",
       "category": "Security Cameras",
       "location": "DMV",
-      "featured": true,
+      "featured": false,
       "images": [
         "/media/work/sec-cam-after.jpg",
         "/media/work/sec-cam-before.jpg",
@@ -50,19 +88,6 @@
       "featured": false,
       "images": [
         "/media/work/outdoor-floodlight.jpg"
-      ]
-    },
-    {
-      "id": "pressure-wash-sidewalk-01",
-      "title": "Sidewalk pressure washing",
-      "category": "Pressure Washing",
-      "location": "DMV",
-      "featured": false,
-      "images": [
-        "/media/work/sidewalk-contrast.jpg",
-        "/media/work/sidewalk-path.jpg",
-        "/media/work/sidewalk-curve.jpg",
-        "/media/work/sidewalk-finished.jpg"
       ]
     },
     {
@@ -91,19 +116,6 @@
         "before": "/media/work/roof-before.jpg",
         "after": "/media/work/roof-finished.jpg"
       }
-    },
-    {
-      "id": "bathroom-tile-01",
-      "title": "Bathroom shower remodel",
-      "category": "Bathroom Remodels",
-      "location": "DMV",
-      "featured": false,
-      "images": [
-        "/media/work/bath-tile.jpg",
-        "/media/work/bath-progress.jpg",
-        "/media/work/bath-shower-base.jpg",
-        "/media/work/bath-ceiling.jpg"
-      ]
     },
     {
       "id": "exterior-build-01",
