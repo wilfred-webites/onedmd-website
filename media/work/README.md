@@ -21,8 +21,8 @@ Add completed-project photos here, then register them in `gallery.json` at the p
     "media/work/kitchen-bowie-02.jpg"
   ],
   "beforeAfter": {
-    "before": "media/work/kitchen-bowie-before.jpg",
-    "after": "media/work/kitchen-bowie-01.jpg"
+    "before": "/media/work/kitchen-bowie-before.jpg",
+    "after": "/media/work/kitchen-bowie-01.jpg"
   }
 }
 ```

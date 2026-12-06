@@ -81,6 +81,83 @@
       for (const project of filtered) {
         target.append(this.createPhotoCard(project, true));
       }
+      this.bindSliders(target);
+    },
+
+    renderBeforeAfterSliders(target, projects) {
+      if (!target) return;
+      target.replaceChildren();
+      const pairs = (projects || []).filter(project => project.beforeAfter?.before && project.beforeAfter?.after);
+      if (!pairs.length) {
+        target.hidden = true;
+        return;
+      }
+      target.hidden = false;
+      for (const project of pairs) {
+        const card = document.createElement('article');
+        card.className = 'card ba-card';
+        const heading = document.createElement('div');
+        heading.className = 'ba-card-copy';
+        const title = document.createElement('h3');
+        title.textContent = project.title || 'Before & after';
+        const meta = document.createElement('p');
+        meta.textContent = [project.category, project.location].filter(Boolean).join(' · ')
+          || 'Drag the slider to compare before and after.';
+        heading.append(title, meta);
+        card.append(heading, this.createSlider(project));
+        target.append(card);
+      }
+      this.bindSliders(target);
+    },
+
+    createSlider(project) {
+      const before = project.beforeAfter.before;
+      const after = project.beforeAfter.after;
+      const slider = document.createElement('div');
+      slider.className = 'ba-slider';
+      slider.style.setProperty('--pos', '50%');
+      slider.innerHTML = `
+        <img class="ba-after" src="${after}" alt="${project.title || 'Project'} after" loading="lazy" decoding="async">
+        <img class="ba-before" src="${before}" alt="${project.title || 'Project'} before" loading="lazy" decoding="async">
+        <div class="ba-handle" aria-hidden="true"><span></span></div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for ${project.title || 'this project'}">
+      `;
+      return slider;
+    },
+
+    bindSliders(root = document) {
+      root.querySelectorAll('.ba-slider').forEach(slider => {
+        if (slider.dataset.bound === 'true') return;
+        slider.dataset.bound = 'true';
+        const range = slider.querySelector('.ba-range');
+        const setPos = value => {
+          const percent = Math.max(0, Math.min(100, Number(value)));
+          slider.style.setProperty('--pos', `${percent}%`);
+          if (range) range.value = String(percent);
+        };
+        range?.addEventListener('input', () => setPos(range.value));
+
+        let dragging = false;
+        const move = event => {
+          if (!dragging) return;
+          const point = event.touches ? event.touches[0] : event;
+          const box = slider.getBoundingClientRect();
+          setPos(((point.clientX - box.left) / box.width) * 100);
+        };
+        const stop = () => { dragging = false; };
+
+        slider.addEventListener('pointerdown', event => {
+          if (event.target === range) return;
+          dragging = true;
+          slider.setPointerCapture?.(event.pointerId);
+          move(event);
+        });
+        slider.addEventListener('pointermove', move);
+        slider.addEventListener('pointerup', stop);
+        slider.addEventListener('pointercancel', stop);
+      });
     },
 
     createPhotoCard(project, detailed = false) {
@@ -88,22 +165,26 @@
       card.className = 'card project-card gallery-card';
       card.dataset.category = project.category || '';
 
-      const cover = project.images?.[0];
-      if (cover) {
-        const link = document.createElement('a');
-        link.href = cover;
-        link.dataset.lightbox = cover;
-        link.dataset.alt = project.title || 'Completed project';
-        link.dataset.caption = [project.title, project.location, project.category].filter(Boolean).join(' · ');
-        link.setAttribute('aria-label', `View larger photo of ${project.title || 'completed project'}`);
+      if (detailed && project.beforeAfter?.before && project.beforeAfter?.after) {
+        card.append(this.createSlider(project));
+      } else {
+        const cover = project.images?.[0];
+        if (cover) {
+          const link = document.createElement('a');
+          link.href = cover;
+          link.dataset.lightbox = cover;
+          link.dataset.alt = project.title || 'Completed project';
+          link.dataset.caption = [project.title, project.location, project.category].filter(Boolean).join(' · ');
+          link.setAttribute('aria-label', `View larger photo of ${project.title || 'completed project'}`);
 
-        const image = document.createElement('img');
-        image.src = cover;
-        image.alt = project.title || 'Completed 1DMD project';
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        link.append(image);
-        card.append(link);
+          const image = document.createElement('img');
+          image.src = cover;
+          image.alt = project.title || 'Completed 1DMD project';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          link.append(image);
+          card.append(link);
+        }
       }
 
       if (project.title) {
@@ -117,16 +198,6 @@
         meta.className = 'gallery-meta';
         meta.textContent = [project.category, project.location].filter(Boolean).join(' · ');
         if (meta.textContent) card.append(meta);
-
-        if (project.beforeAfter?.before && project.beforeAfter?.after) {
-          const compare = document.createElement('div');
-          compare.className = 'before-after';
-          compare.append(
-            this.createCompareLink(project.beforeAfter.before, `${project.title || 'Project'} before`, 'Before'),
-            this.createCompareLink(project.beforeAfter.after, `${project.title || 'Project'} after`, 'After')
-          );
-          card.append(compare);
-        }
 
         if (project.images?.length > 1) {
           const thumbs = document.createElement('div');
@@ -150,23 +221,6 @@
       }
 
       return card;
-    },
-
-    createCompareLink(src, alt, label) {
-      const link = document.createElement('a');
-      link.href = src;
-      link.dataset.lightbox = src;
-      link.dataset.alt = alt;
-      link.dataset.caption = label;
-      const image = document.createElement('img');
-      image.src = src;
-      image.alt = alt;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      const caption = document.createElement('span');
-      caption.textContent = label;
-      link.append(image, caption);
-      return link;
     }
   };
 })();

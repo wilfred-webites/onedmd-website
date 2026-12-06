@@ -9,5 +9,21 @@
     "Commercial Maintenance",
     "General Repairs"
   ],
-  "projects": []
+  "projects": [
+    {
+      "id": "closet-finish-01",
+      "title": "Closet finish upgrade",
+      "category": "Painting & Finishes",
+      "location": "DMV",
+      "featured": true,
+      "images": [
+        "/media/work/after.jpg",
+        "/media/work/before.jpg"
+      ],
+      "beforeAfter": {
+        "before": "/media/work/before.jpg",
+        "after": "/media/work/after.jpg"
+      }
+    }
+  ]
 }
