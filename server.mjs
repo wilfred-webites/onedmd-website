@@ -73,7 +73,7 @@ function publicSite() {
   return [...configuredOrigins()][0];
 }
 
-for (const filename of ['index.html', 'style.css', 'login.html', 'admin.html', 'services.html', 'our-work.html', 'site.js', 'gallery.json']) {
+for (const filename of ['index.html', 'style.css', 'login.html', 'admin.html', 'services.html', 'our-work.html', 'site.js', 'gallery.json', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(root, filename))) {
     console.error(`Missing ${filename}. Save it next to server.mjs.`);
     process.exit(1);
@@ -285,6 +285,14 @@ app.get('/site.js', (_request, response) => {
   response.set('Cache-Control', 'no-store');
   response.type('application/javascript');
   response.sendFile(join(root, 'site.js'));
+});
+app.get('/robots.txt', (_request, response) => {
+  response.type('text/plain');
+  response.sendFile(join(root, 'robots.txt'));
+});
+app.get('/sitemap.xml', (_request, response) => {
+  response.type('application/xml');
+  response.sendFile(join(root, 'sitemap.xml'));
 });
 app.use('/media', express.static(join(root, 'media')));
 app.get('/admin', requireAdmin, (_request, response) => {
