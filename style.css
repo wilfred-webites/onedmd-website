@@ -848,8 +848,32 @@ img, video, iframe { max-width: 100%; }
   aspect-ratio: 3 / 4;
   max-height: 28rem;
 }
+.home-work {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+.home-work-copy p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 32rem;
+  margin: 1rem 0 1.35rem;
+}
+.home-ba .ba-card {
+  margin: 0;
+  box-shadow: 0 1.25rem 2.75rem #0006;
+}
+.home-ba .ba-slider {
+  margin: .85rem 1rem 1.1rem;
+  max-height: min(62vh, 34rem);
+}
+.home-ba .ba-card-copy { padding-top: 1.25rem; }
 @media (min-width: 760px) {
   .ba-slider { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .home-work { grid-template-columns: 1fr; }
+  .home-work .actions { display: grid; }
 }
 .lightbox {
   width: min(960px, calc(100% - 1.25rem));

@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://1dmdgeneralcontracting.com/">
   <meta name="twitter:card" content="summary_large_image">
   <title>1DMD General Contracting Inc. | Maryland, Washington DC, Virginia</title>
-  <link rel="stylesheet" href="style.css?v=pages3">
+  <link rel="stylesheet" href="style.css?v=pages4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -185,39 +185,17 @@
     </section>
 
     <section class="project-section" id="projects">
-      <div class="wrap section">
-        <div class="section-heading">
-          <h2>See our work</h2>
+      <div class="wrap section home-work">
+        <div class="home-work-copy">
+          <p class="eyebrow">Real results</p>
+          <h2>Before &amp; after</h2>
+          <p>Drag the slider to see the difference. More photos and job videos are on the Our Work page.</p>
           <div class="actions">
             <a class="button primary" href="/our-work">View Our Work</a>
-            <a class="button outline" href="https://www.tiktok.com/@1dmdgeneralcontracting">
-              More projects on TikTok
-            </a>
+            <a class="button outline" href="#contact">Request an estimate</a>
           </div>
         </div>
-
-        <div class="project-gallery" id="project-gallery">
-          <article class="card project-card">
-            <video controls playsinline preload="metadata" aria-label="1DMD project video 1">
-              <source src="media/project-1.mp4" type="video/mp4">
-              <source src="media/project-1.mp4.mp4" type="video/mp4">
-            </video>
-          </article>
-
-          <article class="card project-card">
-            <video controls playsinline preload="metadata" aria-label="1DMD project video 2">
-              <source src="media/project-2.mp4" type="video/mp4">
-              <source src="media/project-2.mp4.mp4" type="video/mp4">
-            </video>
-          </article>
-
-          <article class="card project-card">
-            <video controls playsinline preload="metadata" aria-label="1DMD project video 3">
-              <source src="media/project-3.mp4" type="video/mp4">
-              <source src="media/project-3.mp4.mp4" type="video/mp4">
-            </video>
-          </article>
-        </div>
+        <div class="ba-showcase home-ba" id="home-ba" aria-live="polite"></div>
       </div>
     </section>
 
@@ -320,52 +298,14 @@
 
   <script src="/site.js"></script>
   <script>
-    async function showSavedProjects() {
-      if (location.protocol === 'file:') return;
-
-      const gallery = document.querySelector('#project-gallery');
-      const data = await window.OneDmdGallery.load();
-      window.OneDmdGallery.renderFeatured(gallery, data.projects || [], 3);
-
-      const response = await fetch('/api/projects');
-      if (!response.ok) return;
-
-      const projects = await response.json();
-      for (const project of projects.slice(0, 3)) {
-        const card = document.createElement('article');
-        card.className = 'card project-card';
-
-        if (project.imageUrl) {
-          const link = document.createElement('a');
-          link.href = project.imageUrl;
-          link.dataset.lightbox = project.imageUrl;
-          link.dataset.alt = project.title;
-          link.dataset.caption = project.title;
-          const image = document.createElement('img');
-          image.src = project.imageUrl;
-          image.alt = project.title;
-          image.loading = 'lazy';
-          link.append(image);
-          card.append(link);
-        }
-
-        const title = document.createElement('h3');
-        title.textContent = project.title;
-        card.append(title);
-
-        if (project.videoUrl) {
-          const link = document.createElement('a');
-          link.className = 'button outline';
-          link.href = project.videoUrl;
-          link.textContent = 'Watch on TikTok';
-          card.append(link);
-        }
-
-        gallery.append(card);
+    (async () => {
+      try {
+        const data = await window.OneDmdGallery.load();
+        window.OneDmdGallery.renderBeforeAfterSliders(document.querySelector('#home-ba'), data.projects || []);
+      } catch (error) {
+        console.error('Could not load before-and-after projects:', error);
       }
-    }
-
-    showSavedProjects().catch(error => console.error('Could not load saved projects:', error));
+    })();
 
     const estimateForm = document.querySelector('#estimate-form');
     const estimateStatus = document.querySelector('#estimate-status');
