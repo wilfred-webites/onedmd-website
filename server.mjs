@@ -401,7 +401,12 @@ app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), a
   try {
     const emailResponse = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: publicSite(),
+        Referer: `${publicSite()}/`
+      },
       body: JSON.stringify({
         _subject: `New 1DMD estimate request from ${name}`,
         _template: 'table',
@@ -411,11 +416,11 @@ app.post('/api/estimates', requireSameOrigin, express.json({ limit: '32kb' }), a
         city: city || 'Not provided',
         jobType: jobType || 'Not provided',
         details: details || 'No details provided',
-        source: 'https://1dmdgeneralcontracting.com/#contact'
+        source: `${publicSite()}/#contact`
       })
     });
     const emailResult = await emailResponse.json().catch(() => ({}));
-    emailed = emailResponse.ok && emailResult.success !== 'false';
+    emailed = emailResponse.ok && String(emailResult.success) === 'true';
     if (!emailed) {
       console.error('Estimate email was not accepted:', emailResponse.status, emailResult);
     }
