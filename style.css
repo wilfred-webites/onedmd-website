@@ -368,6 +368,13 @@ footer { background: #101c30; }
 }
 .about-card, .hours-card, .estimate-form { padding: clamp(1.25rem, 3vw, 2rem); }
 .about-card p { color: var(--muted); }
+.about-owner {
+  margin: 1.35rem 0 0;
+  color: var(--gold);
+  font-size: .92rem;
+  font-style: italic;
+  letter-spacing: .04em;
+}
 .hours-card h3 { margin-top: 0; }
 .hours-card ul { list-style: none; padding: 0; margin: 0 0 1rem; }
 .hours-card li {
