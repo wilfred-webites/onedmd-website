@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="See completed work from 1DMD General Contracting Inc. across Maryland, Washington, D.C., and Northern Virginia. Request a free estimate for your next project.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://1dmdgeneralcontracting.com/our-work">
+  <link rel="icon" href="/media/logo.png.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/media/logo.png.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Our Work | 1DMD General Contracting Inc.">
+  <meta property="og:description" content="Project gallery for 1DMD General Contracting Inc. serving Maryland, Washington, D.C., and Northern Virginia.">
+  <meta property="og:image" content="https://1dmdgeneralcontracting.com/media/logo.png.jpg">
+  <meta property="og:url" content="https://1dmdgeneralcontracting.com/our-work">
+  <title>Our Work | 1DMD General Contracting Inc.</title>
+  <link rel="stylesheet" href="/style.css?v=pages1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <strong><span>1</span>DMD</strong>
+        <small>General Contracting Inc.</small>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="/#about">About</a>
+        <a href="/services">Services</a>
+        <a href="/our-work" aria-current="page">Our Work</a>
+        <a href="/#area">Service area</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <p class="eyebrow">Maryland · Washington, D.C. · Northern Virginia</p>
+        <h1>Our work</h1>
+        <p>A growing portfolio of completed projects from homes and commercial properties across the DMV. Browse by category, open photos for a closer look, and request a free estimate when you are ready.</p>
+        <div class="actions">
+          <a class="button primary" href="/#contact">Request a Free Estimate</a>
+          <a class="button outline" href="https://www.tiktok.com/@1dmdgeneralcontracting">More on TikTok</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Photo gallery</p>
+          <h2>Completed projects</h2>
+        </div>
+      </div>
+      <p class="area-lead">Filter by project type. Click any photograph to enlarge it. Before-and-after sets appear when those photos are available.</p>
+
+      <div class="gallery-filters" id="gallery-filters" role="tablist" aria-label="Project categories"></div>
+      <div class="work-gallery" id="work-gallery" aria-live="polite"></div>
+    </section>
+
+    <section class="project-section">
+      <div class="wrap section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">On the job</p>
+            <h2>Recent job videos</h2>
+          </div>
+        </div>
+        <div class="project-gallery">
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 1">
+              <source src="/media/project-1.mp4" type="video/mp4">
+              <source src="/media/project-1.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 2">
+              <source src="/media/project-2.mp4" type="video/mp4">
+              <source src="/media/project-2.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+          <article class="card project-card">
+            <video controls playsinline preload="metadata" aria-label="1DMD project video 3">
+              <source src="/media/project-3.mp4" type="video/mp4">
+              <source src="/media/project-3.mp4.mp4" type="video/mp4">
+            </video>
+          </article>
+        </div>
+        <div id="saved-projects" class="project-gallery" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <article class="card service-fallback">
+        <h2>Ready for your project?</h2>
+        <p>1DMD General Contracting Inc. serves Maryland, Washington, D.C., and Northern Virginia. Tell Luis what you need and request a free estimate.</p>
+        <div class="actions">
+          <a class="button primary" href="/#contact">Request a Free Estimate</a>
+          <a class="button outline" href="tel:+12405812154">Call 240-581-2154</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer">
+      <div>
+        <strong>1DMD General Contracting Inc.</strong>
+        <p>Maryland · Washington, D.C. · Northern Virginia</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+12405812154">240-581-2154</a>
+        <a href="mailto:Onedmdgeneral@outlook.com">Onedmdgeneral@outlook.com</a>
+        <a href="/login">Owner login</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="call-dock" href="tel:+12405812154">Call 240-581-2154</a>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Enlarged project photograph">
+    <form method="dialog">
+      <button id="lightbox-close" class="button outline" type="submit">Close</button>
+    </form>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="/site.js"></script>
+  <script>
+    (async () => {
+      const galleryRoot = document.querySelector('#work-gallery');
+      const filtersRoot = document.querySelector('#gallery-filters');
+      const data = await window.OneDmdGallery.load();
+      let active = 'all';
+
+      function paintFilters() {
+        filtersRoot.replaceChildren();
+        const options = ['all', ...(data.categories || [])];
+        for (const option of options) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'filter-chip' + (option === active ? ' is-active' : '');
+          button.textContent = option === 'all' ? 'All projects' : option;
+          button.setAttribute('aria-pressed', String(option === active));
+          button.addEventListener('click', () => {
+            active = option;
+            paintFilters();
+            window.OneDmdGallery.renderProjects(galleryRoot, data.projects || [], active);
+          });
+          filtersRoot.append(button);
+        }
+      }
+
+      paintFilters();
+      window.OneDmdGallery.renderProjects(galleryRoot, data.projects || [], active);
+
+      try {
+        const response = await fetch('/api/projects');
+        if (!response.ok) return;
+        const projects = await response.json();
+        const saved = document.querySelector('#saved-projects');
+        for (const project of projects) {
+          const card = document.createElement('article');
+          card.className = 'card project-card';
+          if (project.imageUrl) {
+            const link = document.createElement('a');
+            link.href = project.imageUrl;
+            link.dataset.lightbox = project.imageUrl;
+            link.dataset.alt = project.title;
+            link.dataset.caption = project.title;
+            const image = document.createElement('img');
+            image.src = project.imageUrl;
+            image.alt = project.title;
+            image.loading = 'lazy';
+            link.append(image);
+            card.append(link);
+          }
+          const title = document.createElement('h3');
+          title.textContent = project.title;
+          card.append(title);
+          if (project.videoUrl) {
+            const link = document.createElement('a');
+            link.className = 'button outline';
+            link.href = project.videoUrl;
+            link.textContent = 'Watch on TikTok';
+            card.append(link);
+          }
+          saved.append(card);
+        }
+      } catch (error) {
+        console.error('Could not load saved projects:', error);
+      }
+    })();
+  </script>
+</body>
+</html>

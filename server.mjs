@@ -73,7 +73,7 @@ function publicSite() {
   return [...configuredOrigins()][0];
 }
 
-for (const filename of ['index.html', 'style.css', 'login.html', 'admin.html']) {
+for (const filename of ['index.html', 'style.css', 'login.html', 'admin.html', 'services.html', 'our-work.html', 'site.js', 'gallery.json']) {
   if (!existsSync(join(root, filename))) {
     console.error(`Missing ${filename}. Save it next to server.mjs.`);
     process.exit(1);
@@ -269,13 +269,31 @@ app.get('/', (_request, response) => {
   response.set('Cache-Control', 'no-store');
   response.sendFile(join(root, 'index.html'));
 });
+app.get('/services', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.sendFile(join(root, 'services.html'));
+});
+app.get('/our-work', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.sendFile(join(root, 'our-work.html'));
+});
 app.get('/style.css', (_request, response) => {
   response.set('Cache-Control', 'no-store');
   response.sendFile(join(root, 'style.css'));
 });
+app.get('/site.js', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.type('application/javascript');
+  response.sendFile(join(root, 'site.js'));
+});
 app.use('/media', express.static(join(root, 'media')));
 app.get('/admin', requireAdmin, (_request, response) => {
   response.sendFile(join(root, 'admin.html'));
+});
+
+app.get('/api/gallery', (_request, response) => {
+  response.set('Cache-Control', 'no-store');
+  response.sendFile(join(root, 'gallery.json'));
 });
 
 app.get('/api/projects', (_request, response) => {
