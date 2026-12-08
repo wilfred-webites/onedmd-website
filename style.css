@@ -315,6 +315,8 @@ footer { background: #101c30; }
 }
 
 .area-lead, .reviews-card p { color: var(--muted); max-width: 40rem; }
+.reviews-card .review-author { color: var(--white); font-weight: 700; margin-bottom: .35rem; }
+.reviews-card .review-rating { color: var(--gold); letter-spacing: .12em; margin: 0 0 .85rem; }
 .area-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
