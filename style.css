@@ -185,7 +185,7 @@ dialog p { margin: .6rem 0 0; }
 .service-card li::marker { color: var(--gold); }
 .section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .project-section { background: #0c1627; border-block: 1px solid #293348; }
-.project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.project-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .project-card { padding: .65rem; }
 .project-card video, .project-card img { display: block; width: 100%; border-radius: .25rem; background: #080f1d; }
 .project-card video { aspect-ratio: 9 / 16; max-height: 31rem; object-fit: contain; }
@@ -705,7 +705,7 @@ img, video, iframe { max-width: 100%; }
 }
 .work-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
 }
 .gallery-empty {
